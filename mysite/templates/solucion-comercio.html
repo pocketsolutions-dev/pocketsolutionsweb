@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+
+{% block title %}Desarrollo de Tiendas Online y Comercio Digital | Pocket Solutions{% endblock %}
+{% block description %}Expande tus ventas 24/7. Desarrollo de e-commerce corporativo, integración de pagos locales, gestión de inventario y plataformas web a medida en Chile y Argentina.{% endblock %}
+
+{% block content %}
+
+{% block extra_css %}
+<style>
+    /* Ajuste milimétrico de la altura del Hero */
+    .subpage-hero {
+        padding-top: 40px !important;
+        min-height: auto !important;
+        padding-bottom: 30px !important;
+        display: flex;
+        align-items: flex-start;
+    }
+    
+    .subpage-hero-content {
+        margin-top: 0 !important;
+    }
+    
+    @media (max-width: 768px) {
+        .subpage-hero {
+            padding-top: 15px !important; 
+        }
+    }
+    
+    /* Estilos semánticos nativos para las FAQ sin usar JS */
+    details {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 15px 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+    details:hover {
+        background: rgba(255, 255, 255, 0.06);
+    }
+    summary {
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        list-style: none; /* Oculta la flecha por defecto en algunos navegadores */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    summary::-webkit-details-marker {
+        display: none; /* Oculta la flecha en Chrome/Safari */
+    }
+    details[open] summary {
+        margin-bottom: 10px;
+        color: #a87ffb; /* Color de acento para cuando está abierto */
+    }
+    .faq-answer {
+        color: var(--text-muted);
+        line-height: 1.6;
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}
+
+<div class="page-wrapper">
+    <main>
+        <section class="subpage-hero animate-fade">
+            <div class="subpage-hero-content" style="display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%;">
+                
+                <h1 class="brand-main" style="font-size: 3.5rem; margin-bottom: 10px; line-height: 1.1;">
+                    Tu Negocio Siempre Abierto
+                </h1>
+                
+                <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 700px; margin: 10px auto 0;">
+                    Desarrollo web corporativo e e-commerce escalable construidos con ingeniería de primer nivel. Plataformas veloces, robustas y optimizadas para la conversión 24/7 en Chile y Argentina.
+                </p>
+                
+            </div>
+        </section>
+
+        <section class="section problem-section">
+            <h2 class="animate-fade">¿Te identificas con alguno de estos problemas operativos?</h2>
+            <div class="problem-cards">
+                <div class="card animate-up">
+                    <h3><i class='bx bx-time'></i> Ventas Perdidas</h3>
+                    <p>Tu horario es limitado, pero el mercado B2B y tus clientes quieren operar y cotizar a cualquier hora.</p>
+                </div>
+                <div class="card animate-up">
+                    <h3><i class='bx bx-line-chart-down'></i> Competencia Digital</h3>
+                    <p>Tus competidores ya están online con portales de alto rendimiento, capturando una parte del mercado que podrías tener.</p>
+                </div>
+                <div class="card animate-up">
+                    <h3><i class='bx bx-error-circle'></i> Fricción Administrativa</h3>
+                    <p>La gestión de inventario, ventas y facturación desconectada de tu web te genera pérdidas de tiempo y dinero.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section mockup-section">
+            <div class="mockup-content animate-fade">
+                <h2>Tu Negocio Digital, a Tu Manera.</h2>
+                <p>Creamos una experiencia de compra online profesional y atractiva que refleja la identidad corporativa de tu marca. Diseño de interfaces UX/UI totalmente adaptable a cualquier dispositivo.</p>
+            </div>
+            <div class="mockup-image animate-up">
+                <div class="video-overlay"></div>
+                <video autoplay loop muted playsinline>
+                    <source src="/static/ecommerce-video2.webm" type="video/webm">
+                    <source src="/static/ecommerce-video2.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+            </div>
+        </section>
+
+        <section class="section detailed-features" data-stagger="true">
+            <h2 class="animate-fade">Ingeniería aplicada a tu crecimiento digital</h2>
+            
+            <div class="feature-item animate-up">
+                <div class="feature-icon"><i class='bx bx-code-block'></i></div>
+                <div class="feature-text">
+                    <h3>Sitios Corporativos de Alto Rendimiento</h3>
+                    <p>Desarrollamos plataformas institucionales utilizando arquitecturas cloud escalables. Garantizamos despliegues en servidores seguros y tiempos de carga ultrarrápidos para proyectar máxima autoridad en tu industria.</p>
+                </div>
+            </div>
+            
+            <div class="feature-item animate-up">
+                <div class="feature-icon"><i class='bx bx-store'></i></div>
+                <div class="feature-text">
+                    <h3>E-Commerce y Tiendas Virtuales</h3>
+                    <p>Construimos plataformas de venta robustas. Integramos pasarelas de pago locales (Webpay, MercadoPago) y globales con seguridad de grado bancario para procesar tus transacciones sin interrupciones 24/7.</p>
+                </div>
+            </div>
+            
+            <div class="feature-item animate-up">
+                <div class="feature-icon"><i class='bx bx-magnet'></i></div>
+                <div class="feature-text">
+                    <h3>Landing Pages B2B (Alta Conversión)</h3>
+                    <p>Diseñamos páginas de aterrizaje hiper-optimizadas para tus campañas de publicidad. Estructuras persuasivas enfocadas en un solo objetivo: convertir tu tráfico en prospectos (leads) directos a tu WhatsApp o correo.</p>
+                </div>
+            </div>
+            
+            <div class="feature-item animate-up">
+                <div class="feature-icon"><i class='bx bx-line-chart'></i></div>
+                <div class="feature-text">
+                    <h3>SEO Técnico y Analítica Integrada</h3>
+                    <p>Tu web debe ser encontrada y medida. Aplicamos posicionamiento avanzado desde el código e integramos herramientas de rastreo (Google Analytics) para que conozcas exactamente el retorno de tu inversión publicitaria.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq-comercio" class="section">
+    <h2 class="animate-fade">Preguntas Frecuentes sobre Desarrollo Web</h2>
+    <div class="faq-container">
+
+        <details class="faq-item animate-up">
+            <summary>¿Usan plantillas genéricas o desarrollan a medida?</summary>
+            <div class="faq-content">
+                <p>A diferencia de las agencias tradicionales, desarrollamos arquitecturas 100% a medida utilizando código limpio y tecnologías de vanguardia. No utilizamos plantillas pesadas (como temas básicos de WordPress), lo que nos permite garantizar plataformas corporativas con seguridad avanzada, totalmente escalables y sin límites de personalización.</p>
+            </div>
+        </details>
+
+        <details class="faq-item animate-up">
+            <summary>¿Cuánto tiempo demora el desarrollo de una plataforma corporativa?</summary>
+            <div class="faq-content">
+                <p>El tiempo varía según la complejidad, pero típicamente una web corporativa optimizada toma entre 3 a 5 semanas, mientras que un e-commerce robusto con integraciones de pago e inventario puede requerir de 6 a 8 semanas. Trabajamos con metodologías ágiles, entregando avances funcionales continuos.</p>
+            </div>
+        </details>
+
+        <details class="faq-item animate-up">
+            <summary>¿El servicio incluye el despliegue en servidores y mantenimiento?</summary>
+            <div class="faq-content">
+                <p>Sí, ofrecemos un servicio integral "llave en mano". Nos encargamos del despliegue en infraestructuras cloud seguras de alto rendimiento. Además, ofrecemos planes de mantenimiento corporativo para asegurar que tu sistema se mantenga actualizado, respaldado y rindiendo al 100% las 24 horas del día.</p>
+            </div>
+        </details>
+
+    </div>
+</section>
+
+        <section class="section cta-section animate-fade">
+            <h2>¿Listo para Vender 24/7?</h2>
+            <p>Hablemos de cómo podemos implementar la arquitectura digital que tu empresa necesita.</p>
+            <a href="/#contacto" class="btn">Contactar Ahora</a>
+        </section>
+
+        <nav class="subpage-nav animate-fade">
+            <a href="/lumante">
+                <span>Ver Siguiente Solución</span>
+                <strong>Tu Negocio Inteligente</strong>
+                <i class='bx bx-right-arrow-alt'></i>
+            </a>
+        </nav>
+    </main>
+</div>
+{% endblock %}

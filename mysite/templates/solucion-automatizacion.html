@@ -1,0 +1,460 @@
+{% extends 'base.html' %}
+
+{% block title %}Tu Negocio Inteligente | Lumante by Pocket Solutions{% endblock %}
+{% block description %}Lumante: El sistema de inteligencia operacional para automatizar tu negocio. Control de ventas, inventario y finanzas en una sola plataforma.{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ========================================== */
+    /* 1. AJUSTES DEL HERO Y LAYOUT GLOBAL */
+    /* ========================================== */
+    .subpage-hero {
+        padding-top: 40px !important;
+        min-height: auto !important;
+        padding-bottom: 30px !important;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .subpage-hero-content {
+        margin-top: 0 !important;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    @media (max-width: 768px) {
+        .subpage-hero {
+            padding-top: 15px !important;
+        }
+    }
+
+    /* ========================================== */
+    /* 2. ESTILOS DEL CONSTRUCTOR LUMANTE */
+    /* ========================================== */
+    .lumante-interactive-container {
+        max-width: 1050px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    .lumante-builder {
+        position: relative;
+        background: rgba(0, 0, 0, 0.2);
+        /* Borde sutil cian para definir el contenedor */
+        border: 1px solid rgba(0, 224, 255, 0.15);
+        border-radius: 20px;
+        padding: 50px 30px;
+        margin-bottom: 25px;
+        box-shadow: inset 0 0 50px rgba(0,0,0,0.3);
+    }
+
+    .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .module-card {
+        background: rgba(20, 20, 25, 0.6);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 25px 15px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        text-align: center;
+        user-select: none;
+    }
+
+    .module-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-4px);
+    }
+
+    .module-card.selected {
+        background: rgba(0, 224, 255, 0.05); /* Glow interno cian */
+        border: 2px solid var(--accent); /* Selección cian pura */
+        box-shadow: 0 0 15px rgba(0, 224, 255, 0.25);
+        transform: scale(1.03);
+    }
+
+    .module-card i {
+        font-size: 2.2rem;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        transition: 0.25s;
+    }
+
+    .module-card.selected i { color: var(--accent); }
+    .module-card h4 { margin: 0 0 4px 0; font-size: 1.05rem; color: white; }
+    .module-card p { font-size: 0.75rem; color: var(--text-muted); margin: 0; line-height: 1.2; }
+
+    /* Calculadora Flotante */
+    .calculator-panel {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(90deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+        border: 1px solid var(--primary); /* Enmarcado Naranja para guiar al botón */
+        border-radius: 15px;
+        padding: 15px 30px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    /* ========================================== */
+    /* OVERRIDES MODO CLARO - SANITIZACIÓN TECH-NOIR */
+    /* ========================================== */
+    body.light-mode .lumante-builder {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: rgba(0, 224, 255, 0.3); /* Contenedor general en Cian sutil */
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    body.light-mode .module-card {
+        background: #ffffff;
+        border-color: #e5e7eb;
+    }
+    body.light-mode .module-card h4 { color: #111827; }
+
+    body.light-mode .module-card.selected {
+        background: rgba(0, 224, 255, 0.05);
+        border-color: var(--accent); /* Selección activa en Cian */
+    }
+
+    body.light-mode .calculator-panel {
+        background: #ffffff;
+        border-color: var(--primary); /* Foco de conversión en Naranja */
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+    body.light-mode .calculator-panel h3 { color: #111827; }
+    body.light-mode .price-uf { color: var(--primary) !important; }
+
+    body.light-mode .lumante-brand-main {
+        background: linear-gradient(135deg, #111111 0%, var(--accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    body.light-mode .lumante-brand-sub { color: rgba(0, 0, 0, 0.5); }
+    @media (max-width: 768px) {
+        .lumante-builder { padding: 30px 15px; }
+        .calculator-panel { flex-direction: column; text-align: center; gap: 12px; padding: 20px; }
+        .calculator-panel div { text-align: center !important; margin: 0 !important; }
+    }
+
+    /* ========================================== */
+    /* FIX 1: SIMETRÍA DEL GRID (El "TOC") */
+    /* ========================================== */
+    /* Obliga a la última tarjeta a ocupar todo el espacio sobrante de la fila */
+    .modules-grid .module-card:last-child {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* En pantallas grandes, hacemos que el interior de esa tarjeta ancha se vea horizontal para aprovechar el espacio */
+    @media (min-width: 768px) {
+        .modules-grid .module-card:last-child {
+            flex-direction: row;
+            gap: 20px;
+            text-align: left;
+            padding: 15px 30px;
+        }
+        .modules-grid .module-card:last-child i {
+            margin-bottom: 0;
+            font-size: 3rem;
+        }
+    }
+
+    /* ========================================== */
+    /* FIX 2: ESTILO DEL LOGO LUMANTE (Igual al Login) */
+    /* ========================================== */
+    .lumante-logo-text {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 800; /* Extra bold */
+        font-size: 4rem;
+        margin-bottom: 10px;
+        letter-spacing: -1px;
+        /* El gradiente exacto del login */
+        background: linear-gradient(135deg, #ffffff 0%, #d8b4fe 40%, #8A2BE2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+    }
+
+    /* ========================================== */
+    /* LOGO LUMANTE (Idéntico al Portal) */
+    /* ========================================== */
+    /* Aseguramos cargar la fuente Outfit si no está en base.html */
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&display=swap');
+
+    .lumante-brand-main {
+        font-family: 'Outfit', sans-serif;
+        font-size: 4rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 0.85;
+        /* Degradado de Blanco a Naranja */
+        background: linear-gradient(135deg, #ffffff 0%, var(--primary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    .lumante-brand-sub {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.8rem; /* Tamaño proporcional para la landing */
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: rgba(255, 255, 255, 0.4);
+        display: block;
+        margin-left: 2px;
+    }
+
+    /* MODO CLARO PARA EL LOGO */
+    /* Título Lumante en Modo Claro (Forzando la identidad Tech-Noir) */
+    body.light-mode .lumante-brand-main {
+        /* Degradado de Negro al Naranja Primario */
+        background: linear-gradient(135deg, #111111 0%, var(--primary) 100%) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+    }
+
+    body.light-mode .lumante-brand-sub {
+        color: rgba(0, 0, 0, 0.5);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+    <main>
+
+        <section class="subpage-hero animate-fade">
+            <div class="subpage-hero-content">
+                <h1 class="brand-main" style="font-size: 3.5rem; margin-bottom: 10px; line-height: 1.1;">Tu Negocio Inteligente</h1>
+                <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 700px; margin: 10px auto 0;">
+                    El sistema nervioso central de tu empresa. Centraliza, controla y escala tu operación con nuestra plataforma modular propietaria diseñada para el alto rendimiento.
+                </p>
+            </div>
+        </section>
+
+        <section class="section problem-section">
+            <h2 class="animate-fade">¿Tu operación diaria se siente así?</h2>
+            <div class="problem-cards">
+                <div class="card animate-up">
+                    <h3><i class='bx bx-repeat'></i> Tareas Repetitivas</h3>
+                    <p>Tu equipo invierte horas en procesos manuales que podrían ser instantáneos.</p>
+                </div>
+                <div class="card animate-up">
+                    <h3><i class='bx bx-spreadsheet'></i> Información Dispersa</h3>
+                    <p>Los datos de clientes y pedidos están en planillas, correos y notas, causando desorden.</p>
+                </div>
+                <div class="card animate-up">
+                    <h3><i class='bx bx-revision'></i> Ciclos de Venta Lentos</h3>
+                    <p>Preparar cotizaciones y dar seguimiento a los pedidos toma demasiado tiempo y esfuerzo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section mockup-section">
+            <div class="mockup-content animate-fade">
+                <h2>Del Caos al Control.</h2>
+                <p>Implementamos un sistema centralizado que ordena tus flujos de trabajo. Visualiza, gestiona y controla cada
+                    etapa de tu operación desde un solo lugar.</p>
+            </div>
+            <div class="mockup-image animate-up">
+                <div class="video-overlay"></div>
+                <video autoplay loop muted playsinline>
+                    <source src="/static/automation-video.webm" type="video/webm">
+                    <source src="/static/automation-video.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+            </div>
+        </section>
+
+        <section class="section detailed-features" data-stagger="true">
+
+            <div class="animate-fade" style="text-align: center; margin-bottom: 40px; padding: 0 20px;">
+                <div class="d-flex flex-column justify-content-center align-items-center mb-3" style="line-height: 1;">
+                    <span class="lumante-brand-main">Lumante</span>
+
+                </div>
+                <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
+                    El ecosistema operativo inteligente que se adapta a tu empresa. Olvídate de pagar por software rígido. Construye tu plataforma ideal seleccionando solo los módulos que necesitas hoy, y escala tus herramientas a medida que tus ventas se multiplican.
+                </p>
+            </div>
+
+            <div class="lumante-interactive-container animate-up">
+
+                <div class="lumante-builder">
+                    <div class="modules-grid">
+                        <div class="module-card" data-price="0.5" onclick="toggleModule(this)">
+                            <i class='bx bx-user-circle'></i>
+                            <h4>Clientes (CRM)</h4>
+                            <p>Base de datos e historial</p>
+                        </div>
+                        <div class="module-card" data-price="1.0" onclick="toggleModule(this)">
+                            <i class='bx bx-store-alt'></i>
+                            <h4>Ventas</h4>
+                            <p>Punto de venta y cotizaciones</p>
+                        </div>
+                        <div class="module-card" data-price="1.5" onclick="toggleModule(this)">
+                            <i class='bx bx-box'></i>
+                            <h4>Inventario</h4>
+                            <p>Control de stock en tiempo real</p>
+                        </div>
+                        <div class="module-card" data-price="0.5" onclick="toggleModule(this)">
+                            <i class='bx bx-cart-download'></i>
+                            <h4>Compras</h4>
+                            <p>Órdenes a proveedores</p>
+                        </div>
+                        <div class="module-card" data-price="1.0" onclick="toggleModule(this)">
+                            <i class='bx bx-line-chart'></i>
+                            <h4>Finanzas</h4>
+                            <p>Flujo de caja y rentabilidad</p>
+                        </div>
+                        <div class="module-card" data-price="1.0" onclick="toggleModule(this)">
+                            <i class='bx bx-group'></i>
+                            <h4>Empleados</h4>
+                            <p>Turnos, permisos y comisiones</p>
+                        </div>
+                        <div class="module-card" data-price="0.5" onclick="toggleModule(this)">
+                            <i class='bx bx-bar-chart-alt-2'></i>
+                            <h4>Reportes</h4>
+                            <p>Métricas y analítica avanzada</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calculator-panel">
+    <div class="calc-text" style="text-align: left;">
+        <h3 style="margin: 0; font-size: 1.4rem;">Inversión Estimada:</h3>
+        <!-- Eliminado el color púrpura en línea, ahora hereda del CSS/JS -->
+        <span id="calc-help-text" style="font-size: 0.85rem; color: var(--text-muted);">Selecciona los módulos que necesitas</span>
+    </div>
+    <div class="calc-price" style="text-align: right;">
+        <div class="price-uf" style="font-size: 1.8rem; font-weight: bold; color: var(--text);"><span id="total-uf">0.0</span> UF <small style="font-size: 0.9rem;">/ mes</small></div>
+        <!-- Eliminado el color #a78bfa en línea -->
+        <div class="price-clp" style="font-size: 0.85rem; color: var(--text-muted);">Aprox. $<span id="total-clp">0</span> CLP</div>
+    </div>
+    <a href="/#contacto" class="btn" id="btn-cotizar" style="pointer-events: none; opacity: 0.4; padding: 10px 20px;">Solicitar Demo</a>
+</div>
+            </div>
+        </section>
+
+        <section id="faq-lumante" class="section problem-section" style="padding-top: 0; background: transparent;">
+            <h2 class="animate-fade" style="font-size: 2rem; margin-bottom: 2rem;">Preguntas Frecuentes sobre Lumante</h2>
+
+            <div class="faq-container animate-up" style="max-width: 800px; margin: 0 auto; text-align: left;">
+
+                <details class="faq-item">
+                    <summary>¿Lumante es un software enlatado o se adapta a mi empresa?</summary>
+                    <div class="faq-content">
+                        <p>A diferencia de los sistemas tradicionales (ERP) que obligan a tu empresa a cambiar su forma de trabajar, Lumante es una plataforma de inteligencia operacional construida de forma modular. Seleccionas e implementas únicamente los módulos que tu operación necesita hoy (como Inventario o Ventas), y el sistema se adapta a tus procesos internos, no al revés.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>¿La información de mi empresa está segura en la nube?</summary>
+                    <div class="faq-content">
+                        <p>Totalmente. Toda la arquitectura de Lumante se despliega en infraestructuras cloud de alta seguridad (servidores de nivel corporativo). Tu información está respaldada, encriptada y accesible en tiempo real 24/7 desde cualquier dispositivo, garantizando que nunca pierdas datos operativos críticos.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>¿Puedo escalar el sistema si abro más sucursales o mi equipo crece?</summary>
+                    <div class="faq-content">
+                        <p>Esa es nuestra mayor ventaja competitiva. Lumante está diseñado para crecer contigo. Si el día de mañana pasas de 5 a 50 empleados, o abres nuevas sucursales, la plataforma escala automáticamente su capacidad de procesamiento para manejar altos volúmenes de transacciones sin perder velocidad ni rendimiento.</p>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+
+        <section class="section cta-section animate-fade">
+            <h2>¿Listo para Automatizar tu Negocio?</h2>
+            <p>Hablemos de cómo podemos implementar estas soluciones en tu operación.</p>
+            <a href="/#contacto" class="btn">Contactar Ahora</a>
+        </section>
+
+        <nav class="subpage-nav animate-fade">
+            <a href="/desarrollo-web">
+                <i class='bx bx-left-arrow-alt'></i>
+                <strong>Tu Negocio Siempre Abierto</strong>
+                <span>Ver Solución Anterior</span>
+            </a>
+        </nav>
+
+    </main>
+</div>
+
+<script>
+    // Fallback de seguridad operativo (Graceful Degradation)
+    let valorUF_CLP = 38000;
+
+    // Arquitectura asíncrona: Fetch dinámico del indicador financiero
+    async function inicializarCotizador() {
+        try {
+            const response = await fetch('https://mindicador.cl/api/uf');
+            if (response.ok) {
+                const data = await response.json();
+                // Extracción del valor actualizado en tiempo real
+                valorUF_CLP = data.serie[0].valor;
+                // Disparo de actualización del DOM post-hidratación
+                updateLumantePrice();
+            }
+        } catch (error) {
+            console.warn("Alerta de Red: Interrupción de API externa. Degradando a UF de respaldo.");
+        }
+    }
+
+    // Inicialización no bloqueante
+    document.addEventListener('DOMContentLoaded', inicializarCotizador);
+
+    function toggleModule(card) {
+        card.classList.toggle('selected');
+        updateLumantePrice();
+    }
+
+    function updateLumantePrice() {
+        let totalUF = 0;
+        let count = 0;
+
+        const selected = document.querySelectorAll('.module-card.selected');
+        selected.forEach(card => {
+            totalUF += parseFloat(card.getAttribute('data-price'));
+            count++;
+        });
+
+        let totalCLP = Math.round(totalUF * valorUF_CLP);
+
+        document.getElementById('total-uf').innerText = totalUF.toFixed(1);
+        document.getElementById('total-clp').innerText = totalCLP.toLocaleString('es-CL');
+
+        const btn = document.getElementById('btn-cotizar');
+        const helpText = document.getElementById('calc-help-text');
+
+        if (count > 0) {
+            btn.style.pointerEvents = 'auto';
+            btn.style.opacity = '1';
+            helpText.innerText = `${count} módulo(s) seleccionado(s)`;
+            helpText.style.color = 'var(--accent)';
+        } else {
+            btn.style.pointerEvents = 'none';
+            btn.style.opacity = '0.4';
+            helpText.innerText = 'Selecciona los módulos que necesitas';
+            helpText.style.color = 'var(--text-muted)';
+        }
+    }
+</script>
+{% endblock %}

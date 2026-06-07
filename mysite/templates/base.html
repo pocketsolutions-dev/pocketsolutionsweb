@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <title>{% block title %}Pocket Solutions{% endblock %}</title>
+    <!-- Tamaños específicos exigidos por Google Search (Múltiplos de 48) -->
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('static', filename='img/faviconNaranja48.png') }}?v=13">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ url_for('static', filename='img/faviconNaranja96.png') }}?v=13">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='img/faviconNaranja192.png') }}?v=13">
+
+    <!-- Apple Touch Icon para iOS -->
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/faviconNaranja192.png') }}?v=13">
+
+    <meta name="description" content="{% block description %}Boutique de Arquitectura Digital e Inteligencia Operacional.{% endblock %}">
+
+    <link rel="stylesheet" href="/static/styles.css?v=12">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&display=swap" rel="stylesheet">
+
+
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ self.description() }}{% endblock %}">
+    <meta property="og:image" content="https://www.pocketsolutions.cl{{ url_for('static', filename='img/compartir.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
+    <meta property="og:url" content="https://www.pocketsolutions.cl{{ request.path }}">
+
+    <link rel="canonical" href="https://www.pocketsolutions.cl{{ request.path }}" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Pocket Solutions",
+      "description": "Boutique de Arquitectura Digital e Inteligencia Operacional. Diseñamos ecosistemas digitales a medida, desarrollo de sistemas y automatización de procesos para escalar tu negocio.",
+      "url": "https://www.pocketsolutions.cl/",
+      "logo": "https://www.pocketsolutions.cl/static/img/faviconNaranja.png",
+      "image": "https://www.pocketsolutions.cl/static/img/compartir.png",
+      "telephone": "+56988395521",
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "addressCountry": "CL",
+          "addressLocality": "Viña del Mar"
+        },
+        {
+          "@type": "PostalAddress",
+          "addressCountry": "AR",
+          "addressLocality": "Buenos Aires"
+        }
+      ],
+      "areaServed": ["CL", "AR"],
+      "priceRange": "$$$",
+      "sameAs": [
+        "https://www.linkedin.com/company/pocket-solutions"
+      ]
+    }
+    </script>
+    <style>
+        /* === ESTILOS BASE (DARK MODE POR DEFECTO) === */
+        .brand-main {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 0.85;
+            /* Degradado actualizado: Blanco a Acento Cian */
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 2px;
+            transition: background 0.3s ease;
+        }
+        .brand-sub {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary); /* Forzando el Naranja Tech-Noir */
+            display: block;
+            margin-left: 2px;
+        }
+
+        /* === OVERRIDES PARA LIGHT MODE === */
+        body.light-mode .brand-main {
+            /* Degradado para fondos claros: Oscuro a Naranja */
+            background: linear-gradient(135deg, #111120 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* === MAGIC LINE PARA EL NAV (SOLO ESCRITORIO) === */
+        /* === MAGIC LINE PARA EL NAV (SOLO ESCRITORIO) === */
+        @media (min-width: 1025px) {
+            .nav {
+                position: relative !important;
+            }
+
+            .nav a::after {
+                display: none !important;
+            }
+
+            .magic-line {
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                /* IMPLEMENTACIÓN: Naranja corporativo sólido en todo momento */
+                background: var(--primary);
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                pointer-events: none;
+                border-radius: 2px;
+                opacity: 0;
+            }
+
+            /* Nota Arquitectónica: Se ha eliminado la regla específica de body.light-mode
+               ya que la variable --primary asegura la consistencia en ambos temas. */
+        }
+
+            body.light-mode .magic-line {
+                /* Acento sólido para modo claro y máxima legibilidad */
+                background: var(--primary);
+            }
+        }
+
+/* Apagado de seguridad para móviles (Cambiado a 1024px) */
+@media (max-width: 1024px) {
+    .magic-line {
+        display: none !important;
+    }
+}
+
+body.force-visible .animate-fade,
+    body.force-visible .animate-up {
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <script>
+        (function () {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+        })();
+    </script>
+    <script>
+        (function () {
+            // Script para arreglar el 'min-height: 100vh' en móviles
+            function setViewportHeight() {
+                let vh = window.innerHeight * 0.01;
+                document.documentElement.style.setProperty('--vh', `${vh}px`);
+            }
+            setViewportHeight();
+            window.addEventListener('resize', setViewportHeight);
+        })();
+    </script>
+
+    <div id="tsparticles"></div>
+    <div class="glow-blob blob-top"></div>
+    <div class="glow-blob blob-bottom"></div>
+
+    {% include 'partials/header.html' %}
+
+    <div class="page-wrapper">
+        {% block content %}{% endblock %}
+    </div>
+
+    {% include 'partials/scroll_top_btn.html' %}
+
+    {% include 'partials/footer.html' %}
+
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.9.3/tsparticles.bundle.min.js"></script>
+
+    {% block extra_scripts %}{% endblock %}
+
+    <script src="/static/app.js"></script>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    // CLÁUSULA DE GUARDIA
+    if (window.innerWidth <= 1024) return;
+
+    const nav = document.querySelector('.nav');
+    if (!nav) return;
+
+    const line = document.createElement('div');
+    line.classList.add('magic-line');
+    nav.appendChild(line);
+
+    const links = Array.from(nav.querySelectorAll('a')).filter(link => !link.classList.contains('btn'));
+
+    let activeLink = null;
+    let isClickScrolling = false; // <-- EL FIX: Nuestro "botón de silencio"
+    const currentPath = window.location.pathname;
+
+    const moveLineTo = (targetLink) => {
+        if (!targetLink) {
+            line.style.opacity = '0';
+            return;
+        }
+        const rect = targetLink.getBoundingClientRect();
+        const navRect = nav.getBoundingClientRect();
+        const leftPos = rect.left - navRect.left;
+
+        line.style.width = `${rect.width}px`;
+        line.style.left = `${leftPos}px`;
+        line.style.opacity = '1';
+    };
+
+    // 1. MODO SUBPÁGINAS
+    if (currentPath !== '/') {
+        links.forEach(link => {
+            const linkPath = new URL(link.href).pathname;
+            if (linkPath === currentPath) {
+                activeLink = link;
+            }
+        });
+        if (activeLink) {
+            setTimeout(() => moveLineTo(activeLink), 150);
+        }
+    }
+
+    // 2. MODO SCROLLSPY Y CLICKS
+    const sectionSelectors = [];
+    const linkBySectionId = {};
+
+    links.forEach(link => {
+        const hash = new URL(link.href).hash;
+        if (hash) {
+            const section = document.querySelector(hash);
+            if (section) {
+                sectionSelectors.push(section);
+                linkBySectionId[section.id] = link;
+            }
+        }
+
+        // --- NUEVO: Interceptar el clic para pausar el espía ---
+        link.addEventListener('click', (e) => {
+            const clickHash = new URL(link.href).hash;
+            // Si el clic es hacia una sección de la misma página
+            if (currentPath === '/' && clickHash && document.querySelector(clickHash)) {
+                isClickScrolling = true; // Silenciamos al espía
+                activeLink = link;       // Forzamos la nueva posición
+                moveLineTo(activeLink);
+
+                // Reactivamos el espía después de 800ms (lo que tarda tu scroll suave en llegar)
+                setTimeout(() => {
+                    isClickScrolling = false;
+                }, 800);
+            }
+        });
+    });
+
+    const scrollSpy = () => {
+        // Si estamos viajando por un clic, el espía no hace nada
+        if (isClickScrolling) return;
+
+        if (nav.matches(':hover')) return;
+
+        let currentSectionId = '';
+        const scrollPosition = window.scrollY + window.innerHeight * 0.35;
+
+        sectionSelectors.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (scrollPosition >= sectionTop) {
+                currentSectionId = section.id;
+            }
+        });
+
+        if (currentSectionId) {
+            const targetLink = linkBySectionId[currentSectionId];
+            if (targetLink && activeLink !== targetLink) {
+                activeLink = targetLink;
+                moveLineTo(activeLink);
+            }
+        } else if (window.scrollY < 100 && links.length > 0) {
+            // Si el usuario sube hasta arriba de todo manualmente
+            activeLink = links[0];
+            moveLineTo(activeLink);
+        }
+    };
+
+    if (currentPath === '/' && sectionSelectors.length > 0) {
+        window.addEventListener('scroll', scrollSpy);
+        setTimeout(() => {
+            scrollSpy();
+            if (!activeLink && links.length > 0) {
+                activeLink = links[0];
+                moveLineTo(activeLink);
+            }
+        }, 200);
+    }
+
+    // 3. EVENTOS DEL MOUSE
+    links.forEach(link => {
+        link.addEventListener('mouseenter', (e) => {
+            moveLineTo(e.target);
+        });
+    });
+
+    nav.addEventListener('mouseleave', () => {
+        if (activeLink) {
+            moveLineTo(activeLink);
+        } else {
+            line.style.opacity = '0';
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 992 && activeLink) {
+            moveLineTo(activeLink);
+        }
+    });
+});
+
+
+
+    window.addEventListener('unload', function() {});
+
+    // 2. Le quita al navegador el control automático del scroll
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+
+    // 3. Si el usuario vuelve con el botón "Atrás", lo llevamos al inicio limpiamente
+    // 3. FIX BFCache: Si el usuario vuelve con el botón "Atrás" desde el celular
+    window.addEventListener('pageshow', function (event) {
+
+        // A) Despertador Móvil: Forzamos a que la página vuelva a ser visible,
+        // limpiando las animaciones de salida que el celular guardó en caché.
+        const wrapper = document.querySelector('.page-wrapper');
+        if (wrapper) {
+            wrapper.classList.remove('page-is-transitioning', 'page-slide-out-left', 'page-slide-out-right');
+            wrapper.style.opacity = '1';
+            wrapper.style.animation = 'none';
+            wrapper.style.transform = 'none';
+        }
+
+        // B) Lógica de Scroll al inicio
+        let isBack = event.persisted;
+        try {
+            if (window.performance && window.performance.getEntriesByType("navigation").length > 0) {
+                isBack = isBack || window.performance.getEntriesByType("navigation")[0].type === "back_forward";
+            }
+        } catch(e) {}
+
+        if (isBack) {
+            // Un pequeño retraso para dejar que la página calcule su altura real
+            setTimeout(function() {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+
+                // Limpiamos los estilos forzados en línea para que todo siga funcionando normal
+                setTimeout(() => {
+                    if(wrapper) {
+                        wrapper.style.opacity = '';
+                        wrapper.style.animation = '';
+                        wrapper.style.transform = '';
+                    }
+                }, 50);
+            }, 10);
+        }
+    });
+</script>
+
+
+</script>
+</body>
+
+</html>

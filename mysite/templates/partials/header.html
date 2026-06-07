@@ -1,0 +1,46 @@
+<style>
+    /* Estilo para los iconos dentro de los botones del menú de usuario */
+    .nav .btn.small i {
+        font-size: 20px; /* Aumenta el tamaño del icono (ajusta si es necesario) */
+        vertical-align: middle; /* Ayuda a centrar verticalmente */
+        line-height: 1; /* Previene altura extra */
+    }
+    /* Ajuste específico para el botón de logout (que es un <button>) */
+    .nav form button.btn.small i {
+         font-size: 20px;
+         vertical-align: middle;
+         line-height: 1;
+    }
+    /* Asegura que los botones tengan el mismo padding para simetría */
+    .nav .btn.small,
+    .nav form button.btn.small {
+        padding: 8px 12px; /* Ajusta el padding horizontal si es necesario */
+    }
+</style>
+
+<header class="header">
+    <div class="logo">
+    <a href="/">
+        <img src="/static/img/faviconNaranja.png" alt="Logo Pocket Solutions" class="header-logo-img">
+        <span class="logo-text">Pocket Solutions</span>
+    </a>
+</div>
+    <nav class="nav">
+
+        <a href="/#filosofia">Filosofía</a>
+        <a href="/#planes">Soluciones</a>
+        <a href="/#proceso">Proceso</a>
+        <a href="/#beneficios">Beneficios</a>
+        <a href="/#servicios">Servicios</a>
+        <a href="/#faq">FAQ</a>
+
+        <button id="modeToggle" class="btn small" aria-label="Cambiar modo de color">
+            <i class='bx bx-sun'></i> <i class='bx bx-moon'></i>
+        </button>
+        <a href="/#contacto" class="btn small">Contáctanos</a>
+
+        <a href="/login" class="btn small">Iniciar Sesión</a>
+
+    </nav>
+    <button class="hamburger-menu" id="hamburgerMenu"><span></span><span></span><span></span></button>
+</header>

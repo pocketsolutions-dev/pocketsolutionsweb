@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Acceso Lumante — Pocket Solutions{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* === CORRECCIÓN DE ARQUITECTURA: LOGO PERMANENTE === */
+    /* Somos específicos: solo forzamos el logo y su texto, NO el toggle de modo */
+    .header .logo, 
+    .header .logo a,
+    .logo-text {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+
+    /* === LÓGICA ESTRICTA PARA EL LOGO (Claro vs Oscuro) === */
+    /* En modo oscuro: ocultamos el logo claro, mostramos el oscuro */
+    body:not(.light-mode) .header-img-light {
+        display: none !important;
+    }
+    body:not(.light-mode) .header-img-dark {
+        display: block !important;
+    }
+
+    /* En modo claro: ocultamos el logo oscuro, mostramos el claro */
+    body.light-mode .header-img-dark {
+        display: none !important;
+    }
+    body.light-mode .header-img-light {
+        display: block !important;
+    }
+
+    /* === ESTILOS DEL FORMULARIO DE LOGIN (Mantén los que ya tenías) === */
+    .login-container {
+        width: 100%;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+    
+    .login-container input {
+        width: 100% !important;
+        padding: 14px 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(0, 0, 0, 0.2);
+        color: white;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .login-container input:focus {
+        outline: none;
+        border-color: #8A2BE2;
+        box-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
+    }
+
+    .error-msg {
+        background-color: rgba(239, 68, 68, 0.1);
+        border: 1px solid #ef4444;
+        color: #ef4444;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+    }
+
+    body.light-mode .login-container input {
+        background: #ffffff;
+        color: #333;
+        border: 1px solid #ccc;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main>
+    <section class="section alt animate-fade" style="margin-top: 50px; padding: 60px 20px; min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+
+        <div class="animate-fade" style="margin-bottom: 30px; text-align: center;">
+            <span class="brand-main" style="font-size: 3.5rem; text-shadow: 0 10px 30px rgba(138, 43, 226, 0.2);">Lumante</span>
+            <span class="brand-sub" style="font-size: 0.8rem; letter-spacing: 4px; color: #a78bfa;">ACCESO CLIENTES</span>
+        </div>
+
+        <div class="login-container">
+            
+            {% if error %}
+            <div class="error-msg animate-fade">
+                <i class='bx bx-error-circle'></i> {{ error }}
+            </div>
+            {% endif %}
+
+            <form class="form animate-up" method="post">
+                <input type="text" name="username" id="id_username" required placeholder="Nombre de usuario">
+                <input type="password" name="password" id="id_password" required placeholder="Contraseña">
+
+                <button type="submit" class="btn" style="width: 100%; font-size: 1.1rem; padding: 12px;">Ingresar al Sistema</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 25px;">
+                <a href="/#contacto" style="color: #a78bfa; font-size: 14px; text-decoration: none; transition: 0.2s;">¿Olvidaste tu contraseña?</a>
+            </p>
+        </div>
+
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+{% endblock %}
